@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scientific Calculator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" aria-label="Scientific calculator">
+      <section class="calculator" aria-label="Calculator">
+        <div class="topbar">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">∑</span>
+            <span>Scientific</span>
+          </div>
+          <div class="angle-toggle" role="group" aria-label="Angle mode">
+            <button class="mode-button active" type="button" data-angle="DEG">DEG</button>
+            <button class="mode-button" type="button" data-angle="RAD">RAD</button>
+          </div>
+        </div>
+
+        <section class="display" aria-live="polite">
+          <div class="memory-chip" id="memoryIndicator" aria-label="Memory status">M</div>
+          <div class="expression" id="expression" aria-label="Current expression">0</div>
+          <div class="result" id="result" aria-label="Result">0</div>
+        </section>
+
+        <section class="tool-row" aria-label="Memory and edit controls">
+          <button type="button" data-action="memory-clear">MC</button>
+          <button type="button" data-action="memory-recall">MR</button>
+          <button type="button" data-action="memory-add">M+</button>
+          <button type="button" data-action="memory-subtract">M−</button>
+          <button class="danger" type="button" data-action="clear">AC</button>
+          <button type="button" data-action="backspace">⌫</button>
+        </section>
+
+        <section class="keypad" aria-label="Calculator keys">
+          <button type="button" data-action="function" data-value="sin(">sin</button>
+          <button type="button" data-action="function" data-value="cos(">cos</button>
+          <button type="button" data-action="function" data-value="tan(">tan</button>
+          <button type="button" data-action="function" data-value="log(">log</button>
+          <button type="button" data-action="function" data-value="ln(">ln</button>
+
+          <button type="button" data-action="constant" data-value="π">π</button>
+          <button type="button" data-action="constant" data-value="e">e</button>
+          <button type="button" data-action="function" data-value="√(">√</button>
+          <button type="button" data-action="function" data-value="abs(">abs</button>
+          <button type="button" data-action="operator" data-value="^">xʸ</button>
+
+          <button type="button" data-action="input" data-value="(">(</button>
+          <button type="button" data-action="input" data-value=")">)</button>
+          <button type="button" data-action="postfix" data-value="!">x!</button>
+          <button type="button" data-action="postfix" data-value="%">%</button>
+          <button type="button" data-action="operator" data-value="/">÷</button>
+
+          <button class="number" type="button" data-action="input" data-value="7">7</button>
+          <button class="number" type="button" data-action="input" data-value="8">8</button>
+          <button class="number" type="button" data-action="input" data-value="9">9</button>
+          <button type="button" data-action="operator" data-value="*">×</button>
+          <button type="button" data-action="function" data-value="inv(">1/x</button>
+
+          <button class="number" type="button" data-action="input" data-value="4">4</button>
+          <button class="number" type="button" data-action="input" data-value="5">5</button>
+          <button class="number" type="button" data-action="input" data-value="6">6</button>
+          <button type="button" data-action="operator" data-value="-">−</button>
+          <button type="button" data-action="function" data-value="square(">x²</button>
+
+          <button class="number" type="button" data-action="input" data-value="1">1</button>
+          <button class="number" type="button" data-action="input" data-value="2">2</button>
+          <button class="number" type="button" data-action="input" data-value="3">3</button>
+          <button type="button" data-action="operator" data-value="+">+</button>
+          <button type="button" data-action="function" data-value="cube(">x³</button>
+
+          <button class="number wide" type="button" data-action="input" data-value="0">0</button>
+          <button class="number" type="button" data-action="input" data-value=".">.</button>
+          <button type="button" data-action="toggle-sign">±</button>
+          <button class="equals" type="button" data-action="calculate">=</button>
+        </section>
+      </section>
+
+      <aside class="side-panel" aria-label="Calculation history">
+        <div class="graph-panel">
+          <canvas id="signalCanvas" width="520" height="180" aria-label="Expression signal preview"></canvas>
+        </div>
+        <div class="history-head">
+          <h1>History</h1>
+          <button type="button" data-action="clear-history">Clear</button>
+        </div>
+        <ol class="history" id="historyList"></ol>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
